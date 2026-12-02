@@ -2,6 +2,8 @@ package com.invex.employees.service.impl;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -9,6 +11,7 @@ import com.invex.employees.constant.EmployeeConstants;
 import com.invex.employees.dto.EmployeeCreateRequest;
 import com.invex.employees.dto.EmployeeResponse;
 import com.invex.employees.dto.EmployeeUpdateRequest;
+import com.invex.employees.dto.PageResponse;
 import com.invex.employees.exception.EmployeeNotFoundException;
 import com.invex.employees.mapper.EmployeeMapper;
 import com.invex.employees.model.Employee;
@@ -30,9 +33,11 @@ public class EmployeeServiceImpl implements EmployeeService {
 
 	@Override
 	@Transactional(readOnly = true)
-	public List<EmployeeResponse> findAll() {
+	public PageResponse<EmployeeResponse> findAll(Pageable pageable) {
 		log.info(EmployeeConstants.FIND_ALL_LOG);
-		return repository.findAll().stream().map(mapper::convertToResponse).toList();
+		Page<EmployeeResponse> page = repository.findAll(pageable).map(mapper::convertToResponse);
+		return PageResponse.from(page);
+
 	}
 
 	@Override

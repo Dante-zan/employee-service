@@ -2,13 +2,16 @@ package com.invex.employees.service;
 
 import java.util.List;
 
+import org.springframework.data.domain.Pageable;
+
 import com.invex.employees.dto.EmployeeCreateRequest;
 import com.invex.employees.dto.EmployeeResponse;
 import com.invex.employees.dto.EmployeeUpdateRequest;
+import com.invex.employees.dto.PageResponse;
 
 public interface EmployeeService {
-	
-	List<EmployeeResponse> findAll();
+
+	PageResponse<EmployeeResponse> findAll(Pageable pageable);
 
 	EmployeeResponse findById(Long id);
 

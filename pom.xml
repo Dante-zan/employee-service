@@ -12,9 +12,9 @@
     </parent>
 
     <groupId>com.invex.employees</groupId>
-    <artifactId>employee-crud-service</artifactId>
+    <artifactId>employee-service</artifactId>
     <version>1.0.0-SNAPSHOT</version>
-    <name>employee-crud-service</name>
+    <name>employee-service</name>
     <description>Employees CRUD microservice</description>
 
     <properties>

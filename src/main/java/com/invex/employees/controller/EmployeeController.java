@@ -2,6 +2,8 @@ package com.invex.employees.controller;
 
 import java.util.List;
 
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -20,6 +22,7 @@ import com.invex.employees.constant.EmployeeConstants;
 import com.invex.employees.dto.EmployeeCreateRequest;
 import com.invex.employees.dto.EmployeeResponse;
 import com.invex.employees.dto.EmployeeUpdateRequest;
+import com.invex.employees.dto.PageResponse;
 import com.invex.employees.service.EmployeeService;
 
 import jakarta.validation.Valid;
@@ -39,8 +42,9 @@ public class EmployeeController {
 	private final EmployeeService employeeService;
 
 	@GetMapping(value = EmployeeConstants.GETALL_PATH, produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<List<EmployeeResponse>> getAllEmployees() {
-		return ResponseEntity.ok(employeeService.findAll());
+	public ResponseEntity<PageResponse<EmployeeResponse>> getAllEmployees(
+			@PageableDefault(page = EmployeeConstants.ZERO, size = EmployeeConstants.TEN) Pageable pageable) {
+		return ResponseEntity.ok(employeeService.findAll(pageable));
 	}
 
 	@GetMapping(value = EmployeeConstants.GET_PATH, produces = MediaType.APPLICATION_JSON_VALUE)

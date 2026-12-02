@@ -63,8 +63,9 @@ docker run -d --name employee-service -p 8080:8080 employee-service:1.0.0
 ### API Documentation and Testing
 * **Health Check Actuator:** `http://localhost:8080/actuator/health`
 * **H2 Console:** `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:mem:employees_db`, User: `admin`, Password: `admin`)
-* **Postman Collection:** Once the project is running, import the file Employee_API.json located in the collection folder to test it using Postman.
-* **Evidences:** Evidence (screenshots) showing that it works correctly can be found in the Evidence folder.
+* **Postman Collection:** Once the project is running, import the file Employee_Service_API located in the collection folder to test it using Postman.
+* **Evidences:** Evidence (screenshots) showing that it works correctly can be found in the evidence folder.
+* **OpenAPI JSON Specification:** OpenAPI Json specification can be found in the swagger folder.
 
 ---
 
@@ -97,7 +98,7 @@ All endpoints under `/api/vi/employees` require **Basic Auth**.
     "paternalLastName": "Gomez",
     "maternalLastName": "Perez",
     "age": 30,
-    "gender": "M",
+    "gender": "MASCULINO",
     "birthDate": "15-05-1994",
     "position": "Senior Java Developer",
     "active": true
@@ -109,7 +110,7 @@ All endpoints under `/api/vi/employees` require **Basic Auth**.
     "paternalLastName": "Lopez",
     "maternalLastName": "Ruiz",
     "age": 28,
-    "gender": "F",
+    "gender": "FEMENINO",
     "birthDate": "22-08-1996",
     "position": "QA Automation Engineer",
     "active": true
@@ -131,7 +132,7 @@ All endpoints under `/api/vi/employees` require **Basic Auth**.
   "paternalLastName": "Gomez",
   "maternalLastName": "Perez",
   "age": 30,
-  "gender": "M",
+  "gender": "MASCULINO",
   "birthDate": "15-05-1994",
   "position": "Senior Java Developer",
   "active": true
@@ -153,7 +154,7 @@ All endpoints under `/api/vi/employees` require **Basic Auth**.
     "paternalLastName": "Gomez",
     "maternalLastName": "Perez",
     "age": 30,
-    "gender": "M",
+    "gender": "MASCULINO",
     "birthDate": "15-05-1994",
     "position": "Senior Java Developer",
     "active": true
@@ -175,7 +176,7 @@ All endpoints under `/api/vi/employees` require **Basic Auth**.
     "paternalLastName": "Gomez",
     "maternalLastName": "Perez",
     "age": 30,
-    "gender": "M",
+    "gender": "MASCULINO",
     "birthDate": "15-05-1994",
     "position": "Senior Java Developer",
     "active": true
@@ -193,7 +194,7 @@ All endpoints under `/api/vi/employees` require **Basic Auth**.
     "paternalLastName": "Gomez",
     "maternalLastName": "Perez",
     "age": 30,
-    "gender": "M",
+    "gender": "MASCULINO",
     "birthDate": "15-05-1994",
     "position": "Senior Java Developer",
     "active": true
@@ -214,7 +215,7 @@ All endpoints under `/api/vi/employees` require **Basic Auth**.
   "paternalLastName": "Gomez",
   "maternalLastName": "Perez",
   "age": 30,
-  "gender": "M",
+  "gender": "MASCULINO",
   "birthDate": "15-05-1994",
   "position": "Tech Lead",
   "active": true
@@ -230,7 +231,7 @@ All endpoints under `/api/vi/employees` require **Basic Auth**.
   "paternalLastName": "Gomez",
   "maternalLastName": "Perez",
   "age": 30,
-  "gender": "M",
+  "gender": "MASCULINO",
   "birthDate": "15-05-1994",
   "position": "Tech Lead",
   "active": true
@@ -285,8 +286,8 @@ curl -X PUT http://localhost:8080/api/v1/employees/1 \
   -u "admin:admin" \
   -H "Content-Type: application/json" \
   -d '{
-    "position": "Lead DevSecOps Architect",
-    "age": 30
+    "middleName": "Maria",
+    "position": "Lead DevSecOps Architect"
   }'
 ```
 
