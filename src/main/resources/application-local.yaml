@@ -36,6 +36,10 @@ spring:
     user:
       name: ${SECURITY_USER:admin}
       password: ${SECURITY_PASSWORD:admin}
+  data:
+    web:
+      pageable:
+        serialization-mode: via-dto
 
 api:
   employees:

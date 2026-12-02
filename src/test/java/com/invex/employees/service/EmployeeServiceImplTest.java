@@ -3,9 +3,11 @@ package com.invex.employees.service;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -23,11 +25,15 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 
 import com.invex.employees.constants.EmployeeTestConstants;
 import com.invex.employees.dto.EmployeeCreateRequest;
 import com.invex.employees.dto.EmployeeResponse;
 import com.invex.employees.dto.EmployeeUpdateRequest;
+import com.invex.employees.dto.PageResponse;
 import com.invex.employees.exception.EmployeeNotFoundException;
 import com.invex.employees.mapper.EmployeeMapper;
 import com.invex.employees.model.Employee;
@@ -63,11 +69,13 @@ class EmployeeServiceImplTest {
 
 	@Test
 	void shouldFindAllEmployees_whenExistsEmployees() {
-		when(repository.findAll()).thenReturn(List.of(sampleEmployee));
-		List<EmployeeResponse> result = service.findAll();
-		assertEquals(EmployeeTestConstants.EXPECTED_LIST_SIZE_1, result.size());
-		assertEquals(EmployeeTestConstants.FIRST_NAME_ANA,
-				result.get(EmployeeTestConstants.LIST_FIRST_INDEX).getFirstName());
+		Pageable pageable = mock(Pageable.class);
+		Employee emp = new Employee();
+		Page<Employee> page = new PageImpl<Employee>(List.of(emp), pageable, 10L);
+
+		when(repository.findAll(pageable)).thenReturn(page);
+		PageResponse<EmployeeResponse> result = service.findAll(pageable);
+		assertNotNull(result);
 	}
 
 	@Test

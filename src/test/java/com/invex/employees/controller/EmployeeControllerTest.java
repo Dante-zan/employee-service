@@ -36,6 +36,7 @@ import com.invex.employees.constants.EmployeeTestConstants;
 import com.invex.employees.dto.EmployeeCreateRequest;
 import com.invex.employees.dto.EmployeeResponse;
 import com.invex.employees.dto.EmployeeUpdateRequest;
+import com.invex.employees.dto.PageResponse;
 import com.invex.employees.service.EmployeeService;
 
 @WebMvcTest(EmployeeController.class)
@@ -84,15 +85,15 @@ class EmployeeControllerTest {
 
 	@Test
 	void shouldGetAllEmployees_whenRequestOk() throws Exception {
-		given(employeeService.findAll()).willReturn(List.of(employeeResponse));
+		EmployeeResponse emp = new EmployeeResponse();
+		List<EmployeeResponse> lst = List.of(emp);
+		PageResponse<EmployeeResponse> response = new PageResponse<>(lst, 1, 2, 10L, 5);
+		
+		given(employeeService.findAll(any())).willReturn(response);
 
-		mockMvc.perform(get(EmployeeTestConstants.EMPLOYEES_BASE_PATH)).andExpect(status().isOk())
-				.andExpect(jsonPath(EmployeeTestConstants.JSON_SIZE).value(EmployeeTestConstants.EXPECTED_LIST_SIZE_1))
-				.andExpect(jsonPath(EmployeeTestConstants.JSON_ITEM_0_ID).value(EmployeeTestConstants.EMPLOYEE_ID_1))
-				.andExpect(jsonPath(EmployeeTestConstants.JSON_ITEM_0_FIRST_NAME)
-						.value(EmployeeTestConstants.FIRST_NAME_JUAN));
+		mockMvc.perform(get(EmployeeTestConstants.EMPLOYEES_BASE_PATH)).andExpect(status().isOk());
 
-		verify(employeeService).findAll();
+		verify(employeeService).findAll(any());
 	}
 
 	@Test

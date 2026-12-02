@@ -32,6 +32,8 @@ public class EmployeeConstants {
 	public static final String THE_ID_CANNOT_BE_EMPTY = "The ID cannot be empty";
 	public static final String PARAM_MUST_BE_NUMERIC = "The parameter '%s' with value '%s' must be of a numeric type";
 	public static final String QUERY_PARAMETER_REQUIRED = "The query parameter '%s' is required.";
+	public static final int TEN = 10;
+	public static final int ZERO = 0;
 	
 	public static final String FIRST_NAME_SIZE = "First name must not exceed 50 characters";
 	public static final String MIDDLE_NAME_SIZE = "Middle name must not exceed 50 characters";

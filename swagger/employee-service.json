@@ -1,0 +1,559 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "employee-service",
+    "description": "RESTful crud microservice for employee management with Spring Boot 3 and Java 17 following best practices for development and microservices architecture",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Server url"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Employee Management Service",
+      "description": "CRUD employee operations"
+    }
+  ],
+  "paths": {
+    "/api/v1/employees/{id}": {
+      "get": {
+        "tags": [
+          "Employee Management Service"
+        ],
+        "summary": "Get employee by ID",
+        "operationId": "getEmployeeById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Employee found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmployeeResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Employee not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Employee Management Service"
+        ],
+        "summary": "Partially or fully update an employee",
+        "operationId": "updateEmployee",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmployeeUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Employee updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmployeeResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid update data or malformed JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Employee not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Employee Management Service"
+        ],
+        "summary": "Delete an employee by ID",
+        "operationId": "deleteEmployee",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Employee deleted successfully (no content)"
+          },
+          "404": {
+            "description": "Employee not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/v1/employees": {
+      "get": {
+        "tags": [
+          "Employee Management Service"
+        ],
+        "summary": "List all employees",
+        "operationId": "getAllEmployees",
+        "responses": {
+          "200": {
+            "description": "Employee list retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EmployeeResponse"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Employee Management Service"
+        ],
+        "summary": "Register one or more employees in a single request",
+        "operationId": "createEmployees",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/EmployeeCreateRequest"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Employees created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EmployeeResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data, empty list, or malformed JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/v1/employees/search": {
+      "get": {
+        "tags": [
+          "Employee Management Service"
+        ],
+        "summary": "Search employees by partial match in name or surnames",
+        "operationId": "searchEmployees",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Search completed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EmployeeResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The 'name' search parameter is empty or missing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "EmployeeUpdateRequest": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "example": "Carlos",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "middleName": {
+            "type": "string",
+            "example": "Alberto",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "lastName": {
+            "type": "string",
+            "example": "Mendoza",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "secondLastName": {
+            "type": "string",
+            "example": "Ruiz",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "age": {
+            "type": "integer",
+            "format": "int32",
+            "example": 32,
+            "maximum": 100,
+            "minimum": 18
+          },
+          "gender": {
+            "type": "string",
+            "example": "MASCULINO",
+            "pattern": "^$|^(MASCULINO|FEMENINO|OTRO)$"
+          },
+          "birthDate": {
+            "type": "string",
+            "example": "15-05-2006"
+          },
+          "position": {
+            "type": "string",
+            "example": "Cloud Architect",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "active": {
+            "type": "boolean",
+            "example": true
+          }
+        }
+      },
+      "EmployeeResponse": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "example": "Carlos",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "middleName": {
+            "type": "string",
+            "example": "Alberto",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "lastName": {
+            "type": "string",
+            "example": "Mendoza",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "secondLastName": {
+            "type": "string",
+            "example": "Ruiz",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "age": {
+            "type": "integer",
+            "format": "int32",
+            "example": 32,
+            "maximum": 100,
+            "minimum": 18
+          },
+          "gender": {
+            "type": "string",
+            "example": "MASCULINO",
+            "pattern": "^$|^(MASCULINO|FEMENINO|OTRO)$"
+          },
+          "birthDate": {
+            "type": "string",
+            "example": "15-05-2006"
+          },
+          "position": {
+            "type": "string",
+            "example": "Cloud Architect",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "active": {
+            "type": "boolean",
+            "example": true
+          },
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "createdAt": {
+            "type": "string",
+            "example": "20-10-2005"
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "EmployeeCreateRequest": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "example": "Carlos",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "middleName": {
+            "type": "string",
+            "example": "Alberto",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "lastName": {
+            "type": "string",
+            "example": "Mendoza",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "secondLastName": {
+            "type": "string",
+            "example": "Ruiz",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "age": {
+            "type": "integer",
+            "format": "int32",
+            "example": 32,
+            "maximum": 100,
+            "minimum": 18
+          },
+          "gender": {
+            "type": "string",
+            "example": "MASCULINO",
+            "minLength": 1,
+            "pattern": "^$|^(MASCULINO|FEMENINO|OTRO)$"
+          },
+          "birthDate": {
+            "type": "string",
+            "example": "15-05-2006"
+          },
+          "position": {
+            "type": "string",
+            "example": "Cloud Architect",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "active": {
+            "type": "boolean",
+            "example": true
+          }
+        },
+        "required": [
+          "age",
+          "birthDate"
+        ]
+      }
+    }
+  }
+}
