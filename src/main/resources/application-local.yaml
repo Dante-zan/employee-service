@@ -1,0 +1,70 @@
+---
+spring:
+  application:
+    name: employee-service
+  datasource:
+    url: jdbc:h2:mem:employees_db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: ${DB_USERNAME:admin}
+    password: ${DB_PASSWORD:admin}
+    hikari:
+      pool-name: H2DevPool
+      maximum-pool-size: 5
+      minimum-idle: 2
+      connection-timeout: 20000
+      idle-timeout: 30000
+      max-lifetime: 600000
+      leak-detection-threshold: 5000
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    open-in-view: false
+    show-sql: false
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          batch_size: 25
+        order_inserts: true
+        order_updates: true
+  security:
+    user:
+      name: ${SECURITY_USER:admin}
+      password: ${SECURITY_PASSWORD:admin}
+  data:
+    web:
+      pageable:
+        serialization-mode: via-dto
+
+api:
+  employees:
+    base-path: /api
+    create: /v1/employees
+    update: /v1/employees/{id}
+    delete: /v1/employees/{id}
+    getId: /v1/employees/{id}
+    getAll: /v1/employees
+    search: /v1/employees/search
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,circuitbreakers,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO
+    com.invex.employees: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - [Headers=%X{headers}] - %msg%n"
